@@ -3,7 +3,7 @@
 
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { MouseEvent } from "react";
+import { MouseEvent, TouchEvent } from "react";
 import ClientCrewDetail from "@/app/crew/[handle]/ClientCrewDetail";
 import type { UICrewMember } from "@/lib/crew/model";
 
@@ -18,16 +18,19 @@ export function CrewModalOverlay({ member }: Props) {
   useEffect(() => {
     scrollYRef.current = window.scrollY;
 
+    // Lock body scroll + disable pointer events behind modal
     document.body.style.overflow = "hidden";
     document.body.style.position = "fixed";
     document.body.style.top = `-${scrollYRef.current}px`;
     document.body.style.width = "100%";
+    document.body.style.pointerEvents = "none"; // ← KEY: blocks background taps
 
     return () => {
       document.body.style.overflow = "";
       document.body.style.position = "";
       document.body.style.top = "";
       document.body.style.width = "";
+      document.body.style.pointerEvents = "auto"; // ← restore
 
       window.scrollTo({
         top: scrollYRef.current,
@@ -40,10 +43,20 @@ export function CrewModalOverlay({ member }: Props) {
     if (e.target === e.currentTarget) router.back();
   };
 
+  // Extra mobile touch safety
+  const handleBackdropTouch = (e: TouchEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) {
+      e.preventDefault(); // stop swipe/ghost taps
+      router.back();
+    }
+  };
+
   return (
     <div
       className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6 md:p-8"
       onClick={handleBackdropClick}
+      onTouchStart={handleBackdropTouch} // ← extra touch blocker
+      onTouchEnd={handleBackdropTouch}
     >
       <div
         className="
@@ -52,10 +65,11 @@ export function CrewModalOverlay({ member }: Props) {
           lg:max-w-[min(1000px,85vw)]
           mx-auto
           overflow-visible
+          pointer-events-auto // ← explicit: card stays clickable
         "
         onClick={(e) => e.stopPropagation()}
       >
-        {/* BACK button – moved higher + more mobile-safe */}
+        {/* BACK button */}
         <button
           onClick={() => router.back()}
           className="
@@ -71,7 +85,7 @@ export function CrewModalOverlay({ member }: Props) {
           ← BACK
         </button>
 
-        {/* Card wrapper – forces centering + better scaling */}
+        {/* Card wrapper */}
         <div className="flex justify-center">
           <ClientCrewDetail member={member} isModal={true} />
         </div>
