@@ -25,7 +25,6 @@ export default function Singularity() {
 
   const menuItems: MenuItem[] = [
     { label: "Home", href: "/" },
-    { label: "Live Spaces", href: "#live-spaces" },
     { label: "HotTakes", href: "#hot-takes" },
     { label: "789 and DD", href: "#dd-events" },
     { label: "Crew", href: "#crew" },
@@ -88,7 +87,7 @@ export default function Singularity() {
       initial={{ opacity: 0, scale: 0.9, y: -20 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: shouldReduceMotion ? 0 : 3.2, ease: "easeOut" }}
-      className="fixed top-4 left-4 sm:top-6 sm:left-6 z-[9999] flex flex-col items-start pointer-events-auto"
+      className="fixed top-4 left-4 sm:top-6 sm:left-6 z-9999 flex flex-col items-start pointer-events-auto"
     >
       <motion.div
         animate={{
@@ -181,7 +180,7 @@ export default function Singularity() {
                       "flex items-center justify-center px-6 py-3.5 rounded-full bg-black/90 backdrop-blur-md",
                       "border border-[#FFE154]/40 text-[#FFE154] font-bold shadow-md",
                       "hover:bg-[#FFE154] hover:text-black hover:border-black hover:shadow-[0_0_20px_#FFE154/50]",
-                      "transition-all duration-300 text-sm sm:text-base min-w-[160px] sm:min-w-[200px] cursor-pointer w-full",
+                      "transition-all duration-300 text-sm sm:text-base min-w-40 sm:min-w-50 cursor-pointer w-full",
                     )}
                   >
                     {item.label}
