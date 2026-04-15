@@ -57,14 +57,4 @@ export const hotTakeCards: HotTakeCard[] = [
     content:
       "Meme token + NFT crew on XRP ledger. Lore thicker than most L1 docs.\n\nOGs who held the bear now wear status symbols. When the green candle comes, fuzzy bois print first.",
   },
-
-  {
-    tagline: "Casino that doesn't lie",
-    title: "Toshi.bet",
-    src: "/images/projects/toshibet.webp",
-    ctaText: "@toshibet",
-    ctaLink: "https://x.com/toshibet",
-    content:
-      "Slots, live sports, crypto farms, instant rakeback. No fake 'utility' wrapper.\n\nPure gambling dopamine in web3 form. Degens know: if you're not bleeding here, you're bleeding somewhere lamer.",
-  },
 ];
